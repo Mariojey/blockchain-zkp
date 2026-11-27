@@ -1,0 +1,30 @@
+{
+  "name": "zkp-blockchain-rollup",
+  "version": "1.0.0",
+  "description": "Zero-Knowledge Proof mini-rollup and state settlement prototype in TypeScript with PostgreSQL and TDD",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down -v"
+  },
+  "keywords": ["cryptography", "zkp", "blockchain", "zk-rollup", "typescript", "postgresql", "tdd"],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "fastify": "^5.1.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}
