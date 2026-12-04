@@ -30,3 +30,29 @@ Funkcja która weryfikuje paczkę:
     verifySimpleBatchProof()
     Parametry: SimpleBatchProof,group: GroupParams,publicY: bigint
     Zwraca true/false
+
+computeStateRoot(accounts: AccountState[]): string
+
+createBatchProof(input: CreateBatchProofInput): ZkBatchProof
+
+verifyBatchProof(input: VerifyBatchProofInput): boolean
+
+simulateBatchProof(input: SimulateBatchProofInput): ZkBatchProof
+
+applyTransfer(accountsMap: Map<string, AccountState>, tx: TransferTx): void
+
+sequenceBatch(input: SequenceBatchInput): SequencedBatchResult
+
+verifyAndPrepareSettlement(input: VerifySettlementInput): SettlementPlan
+
+src/db/rollupRepository.ts
+
+getAllAccounts(clientOrPool): Promise<AccountState[]>
+
+settleBatchInTx(client, params): Promise<{ batchId: number; newStateRoot: string }>
+
+src/api/server.ts
+
+buildServer(deps): FastifyInstance
+
+
