@@ -13,3 +13,16 @@ Granica niepełnego bajtu (np. q 9-bitowe lub 17-bitowe): Sprawdzenie liczby, kt
 Niepoprawne wejście (q = 1, q = 0, wartości ujemne): Funkcja powinna rzucić RangeError. (Ten test dopisz dopiero po dodaniu strażnika if (q <= 1n) w group.ts — w obecnej wersji kodu taki test zawiesi Vitest w nieskończonej pętli.)
 
 Które z nich chcesz wrzucić jako pierwsze (albo czy dopisujesz najpierw walidację q <= 1n w group.ts)?
+
+rollupProof.ts:
+Funkcja która tworzy klucz publiczny, na podstawie sekretu:
+    Parametry: secretX: bigint, groupParams: GroupParams
+    Zwraca bigint (taki ty jak modPowe)
+
+Funkcja która tworzy paczkę danych, na podstawie klucza publicznego:
+    Parametry: group: GroupParams, secretX: bigint,, prevStateRoot: string, newStateRoot: string
+    Zwraca SimpleBatchProof
+
+Funkcja która weryfikuje paczkę:
+    Parametry: SimpleBatchProof,group: GroupParams,publicY: bigint
+    Zwraca true/false

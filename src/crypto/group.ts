@@ -48,7 +48,7 @@ export function randomScalar(q: bigint): bigint {
     }
 }
 
-export function hashToScalar(parts: Array<string | bigint>, a: bigint) : bigint {
+export function hashToScalar(parts: Array<string | bigint>, q: bigint) : bigint {
 
     const hash = createHash('sha256');
 
