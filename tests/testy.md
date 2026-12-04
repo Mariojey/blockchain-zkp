@@ -16,13 +16,17 @@ Które z nich chcesz wrzucić jako pierwsze (albo czy dopisujesz najpierw walida
 
 rollupProof.ts:
 Funkcja która tworzy klucz publiczny, na podstawie sekretu:
+    deriveOperatorPublicKey()
     Parametry: secretX: bigint, groupParams: GroupParams
     Zwraca bigint (taki ty jak modPowe)
 
 Funkcja która tworzy paczkę danych, na podstawie klucza publicznego:
+    createSimpleBatchProof()
     Parametry: group: GroupParams, secretX: bigint,, prevStateRoot: string, newStateRoot: string
     Zwraca SimpleBatchProof
 
+
 Funkcja która weryfikuje paczkę:
+    verifySimpleBatchProof()
     Parametry: SimpleBatchProof,group: GroupParams,publicY: bigint
     Zwraca true/false
