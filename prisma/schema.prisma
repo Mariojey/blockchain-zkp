@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  address   String   @id @db.VarChar(64)
+  balance   BigInt
+  nonce     BigInt   @default(0)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("accounts")
+}
+
+model RollupBatch {
+  id              Int          @id @default(autoincrement())
+  batchNumber     Int          @unique @map("batch_number")
+  prevStateRoot   String       @map("prev_state_root") @db.VarChar(128)
+  newStateRoot    String       @map("new_state_root") @db.VarChar(128)
+  proofCommitment String       @map("proof_commitment")
+  proofResponse   String       @map("proof_response")
+  txCount         Int          @map("tx_count")
+  settledAt       DateTime     @default(now()) @map("settled_at") @db.Timestamptz
+  events          ChainEvent[]
+
+  @@map("rollup_batches")
+}
+
+enum ChainEventType {
+  BATCH_SETTLED
+
+  @@map("chain_event_type")
+}
+
+model ChainEvent {
+  id          Int            @id @default(autoincrement())
+  batchNumber Int?           @map("batch_number")
+  eventType   ChainEventType @map("event_type")
+  payload     Json
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  batch       RollupBatch?   @relation(fields: [batchNumber], references: [batchNumber], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("chain_events")
+}
